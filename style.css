@@ -1,0 +1,89 @@
+/* Parco Nazionale del Pollino — stile "Foresta" */
+:root{--bg:#14271f;--deep:#0e1d17;--card:#1b3329;--cream:#f3efe4;--text:#d5d9cc;--muted:#c3c9bb;--amber:#d9a441;--serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--cream);font-family:var(--sans);line-height:1.5}
+main{flex:1}
+a{color:inherit;text-decoration:none}
+a:focus-visible,input:focus-visible+label{outline:3px solid var(--amber);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0}
+p{margin:0}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 56px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--amber);color:var(--bg);padding:10px 16px;z-index:20;font-weight:600}
+.skip:focus{left:8px}
+
+/* Header */
+.site-header{padding:28px 0}
+.bar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.logo{font-family:var(--serif);font-size:24px}
+.nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px}
+.nav a{padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-bottom-color:var(--muted)}
+.nav a[aria-current="page"]{color:var(--amber);border-bottom-color:var(--amber)}
+.menu-toggle{position:absolute;opacity:0;pointer-events:none}
+.menu-btn{display:none;cursor:pointer;padding:10px 18px;min-height:44px;border:1px solid var(--muted);border-radius:999px;font-size:15px}
+
+/* Hero */
+.hero{padding:56px 0 40px}
+.hero-home{padding:72px 0 40px}
+.eyebrow{margin-bottom:18px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.05;max-width:800px;margin-bottom:24px}
+.hero-home h1{font-size:clamp(46px,8vw,84px);line-height:1.02;max-width:760px;margin-bottom:28px}
+.lead{font-size:21px;line-height:1.5;max-width:560px;color:var(--text)}
+.ridge{height:120px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V80L160 30L300 70L470 10L640 60L800 20L980 75L1130 35L1280 70V120Z' fill='%230e1d17'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+.btn{display:inline-block;padding:14px 28px;min-height:44px;border-radius:999px;font-weight:600}
+.btn-amber{margin-top:36px;background:var(--amber);color:var(--bg)}
+.btn-dark{background:var(--bg);color:var(--cream)}
+.btn:hover{filter:brightness(1.12)}
+
+/* Fascia scura: parole chiave e numeri */
+.band{background:var(--deep);padding:32px 0 44px}
+.band-label{margin-bottom:16px;font-family:var(--sans);font-size:14px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0;list-style:none}
+.chips li{padding:9px 18px;border:1px solid var(--amber);border-radius:999px;font-size:15px}
+.stats{display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between}
+.stat-n{font-family:var(--serif);font-size:44px;line-height:1.2}
+.stat-l{color:var(--muted)}
+
+/* Testo */
+.content{padding:56px 0 24px}
+.prose{max-width:760px;margin-bottom:48px}
+.prose h2{font-size:38px;line-height:1.15;margin-bottom:24px}
+.prose p{font-size:18px;line-height:1.7;color:var(--text);margin-bottom:22px}
+.prose strong{color:var(--cream);font-weight:600}
+
+/* Card della home */
+.explore{padding:0 0 72px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.card{background:var(--card);border-radius:16px;padding:28px;border:1px solid transparent}
+.card h3{font-size:26px;margin-bottom:10px}
+.card p{color:var(--text);line-height:1.5}
+.card:hover{border-color:var(--amber)}
+
+/* Pagina successiva */
+.next{background:var(--amber);color:var(--bg);padding:64px 0}
+.next-in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.next-label{margin-bottom:8px;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.next h2{font-size:40px}
+
+/* Footer */
+.site-footer{background:var(--deep);padding:48px 0 36px;color:var(--muted);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+.foot-nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot-nav a:hover{color:var(--cream)}
+
+/* Tablet e mobile */
+@media (max-width:860px){
+ .wrap{padding:0 24px}
+ .menu-btn{display:inline-block}
+ .nav{display:none;width:100%;flex-direction:column;gap:4px;padding-top:8px;font-size:17px}
+ .nav a{padding:10px 0}
+ .menu-toggle:checked~.nav{display:flex}
+ .hero,.hero-home{padding-top:40px}
+ .lead{font-size:19px}
+ .prose h2{font-size:30px}
+ .prose p{font-size:17px}
+ .stat-n{font-size:36px}
+ .next h2{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
